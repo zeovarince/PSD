@@ -62,6 +62,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'klasifikasi_berisik_audio';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Model 2.1 — Adaptasi Ketahanan Kamera ESP32-CAM (Simulasi Multi-Skenario)" href="citra-sepatu.html" />
     <link rel="prev" title="Klasifikasi 6 Kelas Jawa Timur Berbasis Piksel" href="klasifikasipixeljatim.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -194,6 +195,7 @@
 <li class="toctree-l1"><a class="reference internal" href="klasifikasipolyjatim.html">Klasifikasi 6 Kelas Jawa Timur Berbasis Polygon</a></li>
 <li class="toctree-l1"><a class="reference internal" href="klasifikasipixeljatim.html">Klasifikasi 6 Kelas Jawa Timur Berbasis Piksel</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Klasifikasi Audio Berisik vs Non-Berisik</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citra-sepatu.html">Model 2.1 — Adaptasi Ketahanan Kamera ESP32-CAM (Simulasi Multi-Skenario)</a></li>
 </ul>
 
     </div>
@@ -403,13 +405,26 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dependensi-yang-dibutuhkan">Dependensi yang Dibutuhkan</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducibility">Reproducibility</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inventaris-data-eda">Inventaris Data &amp; EDA</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksplorasi-data">Eksplorasi Data</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualisasi-sinyal-mengapa-berisik-bisa-dibedakan">Visualisasi sinyal: mengapa berisik bisa dibedakan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducibility">Reproducibility</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-instalasi">Penjelasan Instalasi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-setup-dan-import">Penjelasan Setup dan Import</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-sampel-tanpa-cleaning">Data Sampel (Tanpa Cleaning)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inventaris-data-eda">Inventaris Data &amp; EDA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksplorasi-data">Eksplorasi Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-inventaris-file">Penjelasan Inventaris File</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-pemeriksaan-audio">Penjelasan Pemeriksaan Audio</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-visualisasi-sinyal">Penjelasan Visualisasi Sinyal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualisasi-sinyal-mengapa-berisik-bisa-dibedakan">Visualisasi sinyal: mengapa berisik bisa dibedakan</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-visualisasi-durasi-dan-kelas">Penjelasan Visualisasi Durasi dan Kelas</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-sampel-tanpa-cleaning">Data Sampel (Tanpa Cleaning)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-audit-duplikasi">Penjelasan Audit Duplikasi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-pemeriksaan-kemiripan-lintas-label">Penjelasan Pemeriksaan Kemiripan Lintas Label</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-penetapan-data-modeling">Penjelasan Penetapan Data Modeling</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-fitur">Ekstraksi Fitur</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#daftar-fitur-yang-digunakan">Daftar Fitur yang Digunakan</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rumus-dan-perhitungan-manual-ekstraksi-fitur">Rumus dan Perhitungan Manual Ekstraksi Fitur</a><ul class="nav section-nav flex-column">
@@ -429,31 +444,51 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#noise-floor-mel-band">Noise-floor Mel Band</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-contrast">Spectral Contrast</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-fitur-yang-masuk-ke-model">Ringkasan Fitur yang Masuk ke Model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-fungsi-ekstraksi-fitur">Penjelasan Fungsi Ekstraksi Fitur</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-ekstraksi-fitur-seluruh-dataset">Penjelasan Ekstraksi Fitur Seluruh Dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-ringkasan-fitur">Penjelasan Ringkasan Fitur</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-fitur">Analisis Fitur</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-fitur">Analisis Fitur</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-analisis-fitur">Penjelasan Analisis Fitur</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-korelasi-dan-distribusi-fitur-teratas">Penjelasan Korelasi dan Distribusi Fitur Teratas</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modeling">Modeling</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-model-baseline">Perbandingan Model Baseline</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-hasil-baseline">Ringkasan Hasil Baseline</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-perbandingan-baseline">Penjelasan Perbandingan Baseline</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#split-data">Split Data</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tuning-hyperparameter-protocol-ketat">Tuning Hyperparameter (Protocol Ketat)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arti-hyperparameter-model-final">Arti Hyperparameter Model Final</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-split-dan-tuning">Penjelasan Split dan Tuning</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-model">Evaluasi Model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-model-file-level">Evaluasi Model File-Level</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cara-membaca-confusion-matrix">Cara Membaca Confusion Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-evaluasi-holdout">Penjelasan Evaluasi Holdout</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-ringkasan-confusion-matrix">Penjelasan Ringkasan Confusion Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-evaluasi-5-5-fold-cv">Penjelasan Evaluasi 5?5-fold CV</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksperimen-tambahan-voting-per-segmen-5-detik">Eksperimen Tambahan: Voting per Segmen 5 Detik</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksperimen-tambahan-voting-per-segmen-5-detik">Eksperimen Tambahan: Voting per Segmen 5 Detik</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-persiapan-segmentasi">Penjelasan Persiapan Segmentasi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-voting-segmen">Penjelasan Voting Segmen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-perbandingan-file-level-dan-segmen">Penjelasan Perbandingan File-Level dan Segmen</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment">Deployment</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#screenshot-deployment">Screenshot Deployment</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alur-sistem">Alur Sistem</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simpan-model-inferensi">Simpan Model &amp; Inferensi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simpan-model-inferensi">Simpan Model &amp; Inferensi</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-penyimpanan-model-dan-inferensi">Penjelasan Penyimpanan Model dan Inferensi</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-dan-keterbatasan">Kesimpulan dan Keterbatasan</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan">Kesimpulan</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keterbatasan">Keterbatasan</a></li>
@@ -633,6 +668,9 @@ document.write(`
 </div>
 </div>
 </div>
+<section id="penjelasan-instalasi">
+<h3>Penjelasan Instalasi<a class="headerlink" href="#penjelasan-instalasi" title="Link to this heading">#</a></h3>
+<p>Cell ini memasang seluruh dependensi Python yang dibutuhkan notebook, yaitu library pemrosesan audio, pengolahan data, visualisasi, machine learning, dan penyimpanan model. <code class="docutils literal notranslate"><span class="pre">%pip</span></code> digunakan agar instalasi masuk ke environment kernel yang sedang aktif. Setelah instalasi atau restart kernel, cell-cell berikut perlu dijalankan kembali dari atas.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
@@ -679,6 +717,11 @@ document.write(`
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-setup-dan-import">
+<h3>Penjelasan Setup dan Import<a class="headerlink" href="#penjelasan-setup-dan-import" title="Link to this heading">#</a></h3>
+<p>Cell ini mengimpor library yang digunakan pada seluruh analisis. <code class="docutils literal notranslate"><span class="pre">librosa</span></code> menangani pembacaan dan ekstraksi fitur audio, <code class="docutils literal notranslate"><span class="pre">pandas</span></code> dan <code class="docutils literal notranslate"><span class="pre">numpy</span></code> mengolah data, <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> dan <code class="docutils literal notranslate"><span class="pre">seaborn</span></code> membuat visualisasi, sedangkan <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> menyediakan model, pipeline, seleksi fitur, cross-validation, dan evaluasi. Konstanta <code class="docutils literal notranslate"><span class="pre">RANDOM_STATE=42</span></code>, sampling rate 22.050 Hz, nama kelas, serta warna visualisasi juga ditetapkan di sini agar proses konsisten.</p>
+</section>
 </section>
 <section id="inventaris-data-eda">
 <h2>Inventaris Data &amp; EDA<a class="headerlink" href="#inventaris-data-eda" title="Link to this heading">#</a></h2>
@@ -781,6 +824,9 @@ non-berisik    100
 </table>
 </div></div></div>
 </div>
+<section id="penjelasan-inventaris-file">
+<h3>Penjelasan Inventaris File<a class="headerlink" href="#penjelasan-inventaris-file" title="Link to this heading">#</a></h3>
+<p>Cell ini menelusuri folder setiap kelas, mengumpulkan path, nama file, label, dan ukuran file ke dalam <code class="docutils literal notranslate"><span class="pre">df_files</span></code>. Output jumlah file dan distribusi label digunakan untuk memeriksa keseimbangan dataset sebelum audio diproses lebih lanjut.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">load_audio</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">SR</span><span class="p">):</span>
@@ -817,6 +863,10 @@ non-berisik  100.0  30.7  1.5  29.9  30.0  30.2  30.5  38.5
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-pemeriksaan-audio">
+<h3>Penjelasan Pemeriksaan Audio<a class="headerlink" href="#penjelasan-pemeriksaan-audio" title="Link to this heading">#</a></h3>
+<p>Cell ini mencoba membaca setiap file audio untuk mendapatkan durasi dan mencatat file yang gagal dibaca. Statistik durasi per kelas membantu menemukan rekaman yang jauh lebih panjang atau pendek dari mayoritas data. File yang gagal dibaca dilaporkan agar dampaknya terhadap jumlah data dapat diketahui.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
@@ -832,6 +882,11 @@ non-berisik  100.0  30.7  1.5  29.9  30.0  30.2  30.5  38.5
 <img alt="_images/b0d577f51c71369fc2d4fafb646d04c03db1faf99294cb7f0e083d39216cba44.png" src="_images/b0d577f51c71369fc2d4fafb646d04c03db1faf99294cb7f0e083d39216cba44.png" />
 </div>
 </div>
+</section>
+<section id="penjelasan-visualisasi-sinyal">
+<h3>Penjelasan Visualisasi Sinyal<a class="headerlink" href="#penjelasan-visualisasi-sinyal" title="Link to this heading">#</a></h3>
+<p>Cell ini menampilkan waveform dan mel-spectrogram dari contoh audio. Waveform memperlihatkan perubahan amplitudo terhadap waktu, sedangkan mel-spectrogram memperlihatkan distribusi energi pada frekuensi yang dipetakan ke skala Mel. Perbandingan ini membantu melihat perbedaan noise floor antara audio berisik dan non-berisik.</p>
+</section>
 <section id="visualisasi-sinyal-mengapa-berisik-bisa-dibedakan">
 <h3>Visualisasi sinyal: mengapa berisik bisa dibedakan<a class="headerlink" href="#visualisasi-sinyal-mengapa-berisik-bisa-dibedakan" title="Link to this heading">#</a></h3>
 <p>Dua plot di bawah memperlihatkan waveform dan mel-spectrogram. Rekaman berisik punya <strong>noise floor yang lebih tinggi dan merata di semua frekuensi</strong>, sementara non-berisik punya ruang sunyi yang lebih dalam.</p>
@@ -855,6 +910,10 @@ non-berisik  100.0  30.7  1.5  29.9  30.0  30.2  30.5  38.5
 <img alt="_images/a69064e6b06663b33b8cf1f01ca2569f17c1b4d32c55add524e3de99061fd5ea.png" src="_images/a69064e6b06663b33b8cf1f01ca2569f17c1b4d32c55add524e3de99061fd5ea.png" />
 </div>
 </div>
+</section>
+<section id="penjelasan-visualisasi-durasi-dan-kelas">
+<h3>Penjelasan Visualisasi Durasi dan Kelas<a class="headerlink" href="#penjelasan-visualisasi-durasi-dan-kelas" title="Link to this heading">#</a></h3>
+<p>Cell ini membuat visualisasi eksplorasi tambahan untuk membandingkan distribusi durasi, jumlah data, atau karakteristik audio antar kelas. Visualisasi digunakan untuk menemukan ketidakseimbangan, pencilan durasi, dan pola awal sebelum fitur diekstraksi.</p>
 </section>
 </section>
 <section id="data-sampel-tanpa-cleaning">
@@ -895,6 +954,9 @@ non-berisik  100.0  30.7  1.5  29.9  30.0  30.2  30.5  38.5
 </div>
 </div>
 </div>
+<section id="penjelasan-audit-duplikasi">
+<h3>Penjelasan Audit Duplikasi<a class="headerlink" href="#penjelasan-audit-duplikasi" title="Link to this heading">#</a></h3>
+<p>Cell ini menghitung checksum MD5 dari setiap file. File dengan checksum sama memiliki isi byte yang identik. Kelompok duplikat dan konflik label dicetak agar potensi data leakage atau pelabelan yang tidak konsisten dapat diketahui sebelum modeling.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Deteksi konflik label juga pada file yang tidak byte-identik tapi hampir sama</span>
@@ -928,6 +990,10 @@ non-berisik  100.0  30.7  1.5  29.9  30.0  30.2  30.5  38.5
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-pemeriksaan-kemiripan-lintas-label">
+<h3>Penjelasan Pemeriksaan Kemiripan Lintas Label<a class="headerlink" href="#penjelasan-pemeriksaan-kemiripan-lintas-label" title="Link to this heading">#</a></h3>
+<p>Cell ini membandingkan representasi mel dari file berlabel berbeda. Jarak yang sangat kecil menunjukkan audio yang hampir identik meskipun labelnya berbeda. Pemeriksaan ini membantu mengidentifikasi konflik label yang tidak selalu terlihat dari checksum karena file dapat tersimpan dengan encoding atau metadata berbeda.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pembersihan data dilewati/dihapus agar seluruh 201 sampel tetap digunakan tanpa ada yang dibuang</span>
@@ -947,6 +1013,11 @@ non-berisik    100
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-penetapan-data-modeling">
+<h3>Penjelasan Penetapan Data Modeling<a class="headerlink" href="#penjelasan-penetapan-data-modeling" title="Link to this heading">#</a></h3>
+<p>Cell ini membentuk <code class="docutils literal notranslate"><span class="pre">df_clean</span></code> dari inventaris data untuk dipakai pada tahap berikutnya. Pada konfigurasi notebook ini, proses cleaning tidak membuang sampel secara manual. Jumlah file dan distribusi label yang dicetak menjadi acuan untuk memastikan data yang masuk ke ekstraksi fitur sesuai dengan keputusan analisis.</p>
+</section>
 </section>
 <section id="ekstraksi-fitur">
 <h2>Ekstraksi Fitur<a class="headerlink" href="#ekstraksi-fitur" title="Link to this heading">#</a></h2>
@@ -1373,6 +1444,10 @@ C_1&amp;=0{,}693\cos\left(\frac{\pi}{6}\right)+1{,}792\cos\left(\frac{3\pi}{6}\r
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-fungsi-ekstraksi-fitur">
+<h3>Penjelasan Fungsi Ekstraksi Fitur<a class="headerlink" href="#penjelasan-fungsi-ekstraksi-fitur" title="Link to this heading">#</a></h3>
+<p>Cell ini mendefinisikan <code class="docutils literal notranslate"><span class="pre">ekstrak_fitur</span></code>, yaitu fungsi utama yang mengubah satu audio menjadi 100 fitur numerik. Fitur mencakup RMS-dB dan statistik energinya, fitur spektral, MFCC, noise-floor Mel, serta spectral contrast. Fungsi juga menghitung statistik pada 20% frame dengan energi terendah untuk menangkap karakteristik suara latar. Baris terakhir menguji fungsi pada satu file dan mencetak jumlah fitur.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">records</span><span class="p">,</span> <span class="n">skip</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
@@ -1529,6 +1604,10 @@ Shape: (201, 102) | jumlah fitur: 100 | dilewati: 0
 <p>3 rows × 102 columns</p>
 </div></div></div>
 </div>
+</section>
+<section id="penjelasan-ekstraksi-fitur-seluruh-dataset">
+<h3>Penjelasan Ekstraksi Fitur Seluruh Dataset<a class="headerlink" href="#penjelasan-ekstraksi-fitur-seluruh-dataset" title="Link to this heading">#</a></h3>
+<p>Cell ini menjalankan <code class="docutils literal notranslate"><span class="pre">ekstrak_fitur</span></code> untuk setiap file dalam <code class="docutils literal notranslate"><span class="pre">df_clean</span></code>. Hasilnya digabungkan dengan nama file dan label menjadi DataFrame <code class="docutils literal notranslate"><span class="pre">df</span></code>, lalu daftar nama fitur disimpan dalam <code class="docutils literal notranslate"><span class="pre">FEATURES</span></code>. Dataset fitur juga diekspor ke CSV sehingga dapat diperiksa atau digunakan kembali tanpa mengulang ekstraksi audio.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ringkasan fitur yang benar-benar dihasilkan dan digunakan model</span>
@@ -1580,6 +1659,10 @@ Spectral contrast: 7 fitur
 </div>
 </div>
 </section>
+<section id="penjelasan-ringkasan-fitur">
+<h3>Penjelasan Ringkasan Fitur<a class="headerlink" href="#penjelasan-ringkasan-fitur" title="Link to this heading">#</a></h3>
+<p>Cell ini menampilkan jumlah file, jumlah fitur yang benar-benar digunakan, jumlah kolom DataFrame, serta nama fitur berdasarkan kelompoknya. Nilai jumlah fitur dihitung langsung dari <code class="docutils literal notranslate"><span class="pre">FEATURES</span></code>, sehingga output tetap akurat jika konfigurasi ekstraksi berubah. Assertion terakhir memastikan tidak ada nama fitur yang duplikat.</p>
+</section>
 </section>
 <section id="analisis-fitur">
 <h2>Analisis Fitur<a class="headerlink" href="#analisis-fitur" title="Link to this heading">#</a></h2>
@@ -1607,6 +1690,9 @@ Spectral contrast: 7 fitur
 </div>
 </div>
 </div>
+<section id="penjelasan-analisis-fitur">
+<h3>Penjelasan Analisis Fitur<a class="headerlink" href="#penjelasan-analisis-fitur" title="Link to this heading">#</a></h3>
+<p>Cell ini memisahkan prediktor <code class="docutils literal notranslate"><span class="pre">X_all</span></code> dari target <code class="docutils literal notranslate"><span class="pre">y_all</span></code>, kemudian menghitung ANOVA F-score untuk mengurutkan fitur berdasarkan kemampuan membedakan kelas. Plot 20 fitur teratas membantu melihat fitur yang paling informatif sebelum model final melakukan seleksi fitur.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top4</span> <span class="o">=</span> <span class="n">peringkat</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">index</span>
@@ -1627,6 +1713,11 @@ Spectral contrast: 7 fitur
 <img alt="_images/b554eaecda8d150c198a81a08dab7ba533d95788361dfb2c16d1316693229c73.png" src="_images/b554eaecda8d150c198a81a08dab7ba533d95788361dfb2c16d1316693229c73.png" />
 </div>
 </div>
+</section>
+<section id="penjelasan-korelasi-dan-distribusi-fitur-teratas">
+<h3>Penjelasan Korelasi dan Distribusi Fitur Teratas<a class="headerlink" href="#penjelasan-korelasi-dan-distribusi-fitur-teratas" title="Link to this heading">#</a></h3>
+<p>Cell ini memilih empat fitur dengan F-score tertinggi, lalu menampilkan boxplot berdasarkan label dan heatmap korelasi Spearman. Boxplot memperlihatkan perbedaan distribusi antar kelas, sedangkan korelasi membantu mengetahui apakah fitur-fitur teratas membawa informasi yang mirip.</p>
+</section>
 </section>
 <section id="modeling">
 <h2>Modeling<a class="headerlink" href="#modeling" title="Link to this heading">#</a></h2>
@@ -1734,6 +1825,10 @@ K-NN (k=5)             akurasi CV = 0.8756 +/- 0.0224
 </div>
 </div>
 </section>
+<section id="penjelasan-perbandingan-baseline">
+<h3>Penjelasan Perbandingan Baseline<a class="headerlink" href="#penjelasan-perbandingan-baseline" title="Link to this heading">#</a></h3>
+<p>Cell ini membandingkan lima model baseline menggunakan stratified 5-fold cross-validation. Setiap model memperoleh rata-rata akurasi dan standar deviasi, sehingga performa serta kestabilannya dapat dibandingkan sebelum tuning. Hasil ini menjadi dasar pemilihan SVM RBF sebagai kandidat model final.</p>
+</section>
 </section>
 <section id="split-data">
 <h2>Split Data<a class="headerlink" href="#split-data" title="Link to this heading">#</a></h2>
@@ -1801,6 +1896,10 @@ CV internal     : 0.9125
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-split-dan-tuning">
+<h3>Penjelasan Split dan Tuning<a class="headerlink" href="#penjelasan-split-dan-tuning" title="Link to this heading">#</a></h3>
+<p>Cell ini membagi data secara stratified menjadi data train dan holdout test menggunakan rasio 80/20 serta <code class="docutils literal notranslate"><span class="pre">random_state=42</span></code>. Pipeline kemudian melakukan standardisasi, seleksi fitur, dan SVM RBF. <code class="docutils literal notranslate"><span class="pre">GridSearchCV</span></code> mencoba kombinasi <code class="docutils literal notranslate"><span class="pre">k</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>, dan <code class="docutils literal notranslate"><span class="pre">gamma</span></code> dengan RepeatedStratifiedKFold 5 fold ? 2 pengulangan hanya pada data train.</p>
 </section>
 </section>
 <section id="evaluasi-model">
@@ -1873,6 +1972,10 @@ weighted avg      0.936     0.927     0.927        41
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-evaluasi-holdout">
+<h3>Penjelasan Evaluasi Holdout<a class="headerlink" href="#penjelasan-evaluasi-holdout" title="Link to this heading">#</a></h3>
+<p>Cell ini mengambil estimator terbaik dari hasil tuning, memprediksi data test yang belum digunakan selama training, lalu menghitung akurasi dan classification report. Precision, recall, F1-score, dan support membantu melihat performa secara terpisah untuk kelas non-berisik dan berisik.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ringkasan numerik confusion matrix agar hasil mudah dicatat tanpa hanya melihat plot.</span>
@@ -1882,7 +1985,8 @@ weighted avg      0.936     0.927     0.927        41
 <span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">cm</span><span class="p">,</span>
                    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Aktual non-berisik&#39;</span><span class="p">,</span> <span class="s1">&#39;Aktual berisik&#39;</span><span class="p">],</span>
                    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Prediksi non-berisik&#39;</span><span class="p">,</span> <span class="s1">&#39;Prediksi berisik&#39;</span><span class="p">]))</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">TN (non-berisik benar) : </span><span class="si">{</span><span class="n">tn</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="se">\n</span>
+<span class="n">TN</span> <span class="p">(</span><span class="n">non</span><span class="o">-</span><span class="n">berisik</span> <span class="n">benar</span><span class="p">)</span> <span class="p">:</span> <span class="p">{</span><span class="n">tn</span><span class="p">}</span><span class="s1">&#39;)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;FP (non-berisik jadi berisik) : </span><span class="si">{</span><span class="n">fp</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;FN (berisik jadi non-berisik) : </span><span class="si">{</span><span class="n">fn</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;TP (berisik benar) : </span><span class="si">{</span><span class="n">tp</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
@@ -1891,6 +1995,10 @@ weighted avg      0.936     0.927     0.927        41
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-ringkasan-confusion-matrix">
+<h3>Penjelasan Ringkasan Confusion Matrix<a class="headerlink" href="#penjelasan-ringkasan-confusion-matrix" title="Link to this heading">#</a></h3>
+<p>Cell ini mengubah hasil prediksi holdout menjadi confusion matrix numerik. TN menunjukkan non-berisik yang benar, FP non-berisik yang salah menjadi berisik, FN berisik yang salah menjadi non-berisik, dan TP berisik yang benar. Jumlah prediksi benar juga dicetak agar hasil mudah ditulis dalam catatan.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">skor_cv</span> <span class="o">=</span> <span class="p">[</span><span class="n">cross_val_score</span><span class="p">(</span><span class="n">model_file</span><span class="p">,</span> <span class="n">X_all</span><span class="p">,</span> <span class="n">y_all</span><span class="p">,</span>
@@ -1923,6 +2031,10 @@ Akurasi holdout     : 0.9268
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-evaluasi-5-5-fold-cv">
+<h3>Penjelasan Evaluasi 5?5-fold CV<a class="headerlink" href="#penjelasan-evaluasi-5-5-fold-cv" title="Link to this heading">#</a></h3>
+<p>Cell ini mengukur akurasi model pada lima konfigurasi seed, masing-masing menggunakan stratified 5-fold cross-validation. Rata-rata dan standar deviasi seluruh skor menunjukkan performa serta kestabilan model pada pembagian data yang berbeda. Plot juga menampilkan confusion matrix holdout dan perbandingan skor terhadap target 90%.</p>
 </section>
 </section>
 <section id="eksperimen-tambahan-voting-per-segmen-5-detik">
@@ -1972,6 +2084,9 @@ Name: file, dtype: int64
 </div>
 </div>
 </div>
+<section id="penjelasan-persiapan-segmentasi">
+<h3>Penjelasan Persiapan Segmentasi<a class="headerlink" href="#penjelasan-persiapan-segmentasi" title="Link to this heading">#</a></h3>
+<p>Cell ini menetapkan durasi segmen 5 detik dan menyiapkan ekstraksi fitur berbasis segmen. Eksperimen ini digunakan sebagai pembanding terhadap pendekatan file-level, bukan sebagai pengganti model final.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">evaluasi_segmen</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">files</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">seeds</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)):</span>
@@ -2018,6 +2133,10 @@ Terbaik: k=80, C=10 = 0.9417
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-voting-segmen">
+<h3>Penjelasan Voting Segmen<a class="headerlink" href="#penjelasan-voting-segmen" title="Link to this heading">#</a></h3>
+<p>Cell ini mendefinisikan evaluasi berbasis group agar seluruh segmen dari satu file tetap berada pada fold yang sama. Probabilitas setiap segmen dirata-ratakan kembali pada level file, kemudian diuji dengan beberapa kombinasi jumlah fitur, <code class="docutils literal notranslate"><span class="pre">C</span></code>, dan <code class="docutils literal notranslate"><span class="pre">gamma</span></code>. Cara ini mencegah kebocoran informasi antar segmen dari file yang sama.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
@@ -2043,7 +2162,12 @@ Terbaik: k=80, C=10 = 0.9417
 </div>
 </div>
 </div>
+</section>
+<section id="penjelasan-perbandingan-file-level-dan-segmen">
+<h3>Penjelasan Perbandingan File-Level dan Segmen<a class="headerlink" href="#penjelasan-perbandingan-file-level-dan-segmen" title="Link to this heading">#</a></h3>
+<p>Cell ini membandingkan akurasi model file-level dengan hasil voting segmen 5 detik dalam bentuk grafik. Perbandingan tersebut membantu menentukan apakah segmentasi meningkatkan performa atau justru menambah variasi prediksi.</p>
 <p><strong>Interpretasi:</strong> segmentasi tidak menambah akurasi di dataset ini. Fitur yang sudah dirancang untuk membaca <em>noise floor</em> (statistik frame tersunyi + RMS persentil rendah) sudah merangkum informasi bagian sunyi pada level seluruh file, sehingga pemotongan segmen hanya menambah derau dan varians. Model final tetap <strong>file-level</strong> karena lebih akurat sekaligus lebih sederhana.</p>
+</section>
 </section>
 <section id="deployment">
 <h2>Deployment<a class="headerlink" href="#deployment" title="Link to this heading">#</a></h2>
@@ -2125,6 +2249,10 @@ Terbaik: k=80, C=10 = 0.9417
 </div>
 </div>
 </div>
+<section id="penjelasan-penyimpanan-model-dan-inferensi">
+<h3>Penjelasan Penyimpanan Model dan Inferensi<a class="headerlink" href="#penjelasan-penyimpanan-model-dan-inferensi" title="Link to this heading">#</a></h3>
+<p>Cell ini melakukan fit ulang model terbaik pada seluruh data fitur, lalu menyimpan model, daftar nama 100 fitur, dan sampling rate ke file <code class="docutils literal notranslate"><span class="pre">joblib</span></code> serta <code class="docutils literal notranslate"><span class="pre">pkl</span></code>. Fungsi <code class="docutils literal notranslate"><span class="pre">prediksi_file</span></code> memuat bundle tersebut, mengekstraksi fitur dari audio baru dengan urutan yang sama, lalu mengembalikan label dan probabilitas kelas berisik.</p>
+</section>
 </section>
 <section id="kesimpulan-dan-keterbatasan">
 <h2>Kesimpulan dan Keterbatasan<a class="headerlink" href="#kesimpulan-dan-keterbatasan" title="Link to this heading">#</a></h2>
@@ -2245,6 +2373,15 @@ Terbaik: k=80, C=10 = 0.9417
         <p class="prev-next-title">Klasifikasi 6 Kelas Jawa Timur Berbasis Piksel</p>
       </div>
     </a>
+    <a class="right-next"
+       href="citra-sepatu.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Model 2.1 — Adaptasi Ketahanan Kamera ESP32-CAM (Simulasi Multi-Skenario)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -2275,13 +2412,26 @@ Terbaik: k=80, C=10 = 0.9417
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dependensi-yang-dibutuhkan">Dependensi yang Dibutuhkan</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducibility">Reproducibility</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inventaris-data-eda">Inventaris Data &amp; EDA</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksplorasi-data">Eksplorasi Data</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualisasi-sinyal-mengapa-berisik-bisa-dibedakan">Visualisasi sinyal: mengapa berisik bisa dibedakan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducibility">Reproducibility</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-instalasi">Penjelasan Instalasi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-setup-dan-import">Penjelasan Setup dan Import</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-sampel-tanpa-cleaning">Data Sampel (Tanpa Cleaning)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inventaris-data-eda">Inventaris Data &amp; EDA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksplorasi-data">Eksplorasi Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-inventaris-file">Penjelasan Inventaris File</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-pemeriksaan-audio">Penjelasan Pemeriksaan Audio</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-visualisasi-sinyal">Penjelasan Visualisasi Sinyal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualisasi-sinyal-mengapa-berisik-bisa-dibedakan">Visualisasi sinyal: mengapa berisik bisa dibedakan</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-visualisasi-durasi-dan-kelas">Penjelasan Visualisasi Durasi dan Kelas</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-sampel-tanpa-cleaning">Data Sampel (Tanpa Cleaning)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-audit-duplikasi">Penjelasan Audit Duplikasi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-pemeriksaan-kemiripan-lintas-label">Penjelasan Pemeriksaan Kemiripan Lintas Label</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-penetapan-data-modeling">Penjelasan Penetapan Data Modeling</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-fitur">Ekstraksi Fitur</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#daftar-fitur-yang-digunakan">Daftar Fitur yang Digunakan</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rumus-dan-perhitungan-manual-ekstraksi-fitur">Rumus dan Perhitungan Manual Ekstraksi Fitur</a><ul class="nav section-nav flex-column">
@@ -2301,31 +2451,51 @@ Terbaik: k=80, C=10 = 0.9417
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#noise-floor-mel-band">Noise-floor Mel Band</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-contrast">Spectral Contrast</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-fitur-yang-masuk-ke-model">Ringkasan Fitur yang Masuk ke Model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-fungsi-ekstraksi-fitur">Penjelasan Fungsi Ekstraksi Fitur</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-ekstraksi-fitur-seluruh-dataset">Penjelasan Ekstraksi Fitur Seluruh Dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-ringkasan-fitur">Penjelasan Ringkasan Fitur</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-fitur">Analisis Fitur</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-fitur">Analisis Fitur</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-analisis-fitur">Penjelasan Analisis Fitur</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-korelasi-dan-distribusi-fitur-teratas">Penjelasan Korelasi dan Distribusi Fitur Teratas</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modeling">Modeling</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-model-baseline">Perbandingan Model Baseline</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-hasil-baseline">Ringkasan Hasil Baseline</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-perbandingan-baseline">Penjelasan Perbandingan Baseline</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#split-data">Split Data</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tuning-hyperparameter-protocol-ketat">Tuning Hyperparameter (Protocol Ketat)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arti-hyperparameter-model-final">Arti Hyperparameter Model Final</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-split-dan-tuning">Penjelasan Split dan Tuning</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-model">Evaluasi Model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-model-file-level">Evaluasi Model File-Level</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cara-membaca-confusion-matrix">Cara Membaca Confusion Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-evaluasi-holdout">Penjelasan Evaluasi Holdout</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-ringkasan-confusion-matrix">Penjelasan Ringkasan Confusion Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-evaluasi-5-5-fold-cv">Penjelasan Evaluasi 5?5-fold CV</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksperimen-tambahan-voting-per-segmen-5-detik">Eksperimen Tambahan: Voting per Segmen 5 Detik</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eksperimen-tambahan-voting-per-segmen-5-detik">Eksperimen Tambahan: Voting per Segmen 5 Detik</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-persiapan-segmentasi">Penjelasan Persiapan Segmentasi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-voting-segmen">Penjelasan Voting Segmen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-perbandingan-file-level-dan-segmen">Penjelasan Perbandingan File-Level dan Segmen</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment">Deployment</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#screenshot-deployment">Screenshot Deployment</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alur-sistem">Alur Sistem</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simpan-model-inferensi">Simpan Model &amp; Inferensi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simpan-model-inferensi">Simpan Model &amp; Inferensi</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-penyimpanan-model-dan-inferensi">Penjelasan Penyimpanan Model dan Inferensi</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-dan-keterbatasan">Kesimpulan dan Keterbatasan</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan">Kesimpulan</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keterbatasan">Keterbatasan</a></li>
